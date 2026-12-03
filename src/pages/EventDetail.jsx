@@ -9,6 +9,7 @@ import Img from '../components/Img.jsx'
 import Reveal from '../components/Reveal.jsx'
 import { VaporCountdown } from '@/components/ui/countdown-vapor-digits'
 import EventCard, { Pin, Cal } from '../components/EventCard.jsx'
+import { SoundWave, MicIcon, ExternalIcon } from '../components/SpecialPodcastBanner.jsx'
 import SectionTitle from '../components/SectionTitle.jsx'
 import { useScrollY, prefersReducedMotion } from '../hooks/useMotion.js'
 
@@ -94,14 +95,16 @@ export default function EventDetail() {
           /^(the goal|welcome to|our strategy|set against|through keynote|embark on|i-dias)/i.test(p))
     )
 
+  const podcast = event.podcast || null
+  const isPodcast = Boolean(podcast || event.eventType === 'podcast')
   const isVirtual = Boolean(event.isVirtual || event.virtual)
   const chips = [
     event.date && { icon: <Cal />, label: event.date },
     event.location && {
-      icon: <Pin />,
+      icon: isPodcast ? <MicIcon /> : <Pin />,
       label: event.venue?.name ? `${event.venue.name} · ${event.location}` : event.location,
     },
-    isVirtual && {
+    isVirtual && !isPodcast && {
       icon: (
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
           <polygon points="23 7 16 12 23 17 23 7" />
@@ -140,7 +143,27 @@ export default function EventDetail() {
 
           <div className="grid gap-14 lg:grid-cols-[1.35fr_1fr] lg:items-end">
             <div>
+              {isPodcast && (
+                <div className="mb-5 flex flex-wrap items-center gap-2.5">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-brand-pink/40 bg-brand-pink/20 px-3.5 py-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-white backdrop-blur-md">
+                    <span className="relative flex h-2 w-2">
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-pink opacity-90" />
+                      <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-pink" />
+                    </span>
+                    Special Event
+                  </span>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.08] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+                    <SoundWave />
+                    Official Podcast Series
+                  </span>
+                </div>
+              )}
+
               <h1 className="h-display max-w-3xl text-white">{event.title}</h1>
+
+              {event.subtitle && (
+                <p className="lede mt-5 max-w-2xl text-white/80">{event.subtitle}</p>
+              )}
 
               <div className="mt-8 flex flex-wrap gap-3">
                 {chips.map((c) => (
@@ -155,9 +178,36 @@ export default function EventDetail() {
               </div>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
-                <a href="#tickets" className="btn-primary">
-                  Register interest
-                </a>
+                {isPodcast && podcast?.website ? (
+                  <>
+                    <a
+                      href={podcast.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary"
+                    >
+                      Visit {podcast.websiteDisplay || 'Podcast Website'}
+                      <ExternalIcon />
+                    </a>
+                    <Link
+                      to="/contact"
+                      state={{ subject: `${event.title} - Guest Application` }}
+                      className="btn-outline"
+                    >
+                      <MicIcon />
+                      Apply as a Guest
+                    </Link>
+                    {podcast.steps?.length > 0 && (
+                      <a href="#how-it-works" className="btn-outline">
+                        How it works
+                      </a>
+                    )}
+                  </>
+                ) : (
+                  <a href="#tickets" className="btn-primary">
+                    Register interest
+                  </a>
+                )}
                 {event.agendaImages?.length > 0 && (
                   <a href="#agenda" className="btn-outline">View agenda</a>
                 )}
@@ -179,7 +229,7 @@ export default function EventDetail() {
                 )}
                 {tracks.length > 0 && (
                   <a href="#sessions" className="btn-outline">
-                    Explore sessions
+                    {isPodcast ? 'Episode topics' : 'Explore sessions'}
                   </a>
                 )}
                 {days.length > 0 && (
@@ -188,7 +238,7 @@ export default function EventDetail() {
               </div>
             </div>
 
-            {start && (
+            {start ? (
               <div className="lg:pb-2">
                 <div className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-white/[0.12] via-white/[0.07] to-white/[0.03] p-6 sm:p-7 backdrop-blur-2xl shadow-lift">
                   {/* Glowing ambient orbs matching website theme */}
@@ -220,7 +270,62 @@ export default function EventDetail() {
                   </div>
                 </div>
               </div>
-            )}
+            ) : isPodcast && podcast ? (
+              <div className="lg:pb-2">
+                <div className="relative w-full overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-br from-white/[0.13] via-white/[0.07] to-white/[0.03] p-6 sm:p-7 backdrop-blur-2xl shadow-lift">
+                  <div className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-brand-pink/25 blur-2xl" />
+                  <div className="pointer-events-none absolute -left-12 -bottom-12 h-36 w-36 rounded-full bg-brand-violet/30 blur-2xl" />
+
+                  <div className="relative z-10">
+                    <div className="mb-5 flex items-center justify-between gap-2 border-b border-white/10 pb-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span className="relative flex h-2.5 w-2.5">
+                          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-pink opacity-85" />
+                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-pink" />
+                        </span>
+                        <span className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-white/90">
+                          On Air · Global Broadcast
+                        </span>
+                      </div>
+                      <SoundWave />
+                    </div>
+
+                    <p className="font-display text-lg font-black text-white">
+                      Watch &amp; Listen Worldwide
+                    </p>
+                    <p className="mt-1 text-xs leading-relaxed text-white/75">
+                      Every episode is filmed in 4K multi-angle video and published globally across top streaming channels.
+                    </p>
+
+                    <div className="mt-5 grid grid-cols-2 gap-2.5">
+                      {(podcast.platforms || []).map((p) => (
+                        <div
+                          key={p.name}
+                          className="rounded-2xl border border-white/12 bg-white/[0.06] px-3.5 py-2.5"
+                        >
+                          <p className="truncate text-[13px] font-extrabold text-white">{p.name}</p>
+                          <p className="truncate text-[10px] font-semibold uppercase tracking-wider text-brand-pink">
+                            {p.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+
+                    {podcast.website && (
+                      <a
+                        href={podcast.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-white hover:text-brand-purple"
+                      >
+                        Open {podcast.websiteDisplay}
+                        <ExternalIcon />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -327,10 +432,14 @@ export default function EventDetail() {
                   <div className="orb -right-10 -bottom-10 h-44 w-44 bg-brand-pink/25 blur-3xl pointer-events-none" />
                   <div className="relative z-10">
                     <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-pink backdrop-blur-md">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                      </svg>
-                      Summit Theme
+                      {isPodcast ? (
+                        <MicIcon width="13" height="13" />
+                      ) : (
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                        </svg>
+                      )}
+                      {isPodcast ? 'Podcast Series Motto' : 'Summit Theme'}
                     </div>
                     <blockquote className="mt-3.5 font-display text-xl sm:text-2xl font-black leading-snug tracking-tight text-white/95">
                       {theme.startsWith('“') || theme.startsWith('"') ? theme : `“${theme}”`}
@@ -343,9 +452,9 @@ export default function EventDetail() {
             {narrative?.length > 0 ? (
               <Reveal>
                 <div className="card p-8 sm:p-11">
-                  <span className="eyebrow">About the congress</span>
+                  <span className="eyebrow">{isPodcast ? 'About the special event' : 'About the congress'}</span>
                   <h2 className="mb-7 text-2xl font-extrabold text-brand-purple sm:text-3xl">
-                    What this summit sets out to do
+                    {isPodcast ? 'What is the Dr. P Podcast Series?' : 'What this summit sets out to do'}
                   </h2>
                   <div className="space-y-5">
                     {narrative.map((p, i) => (
@@ -373,6 +482,96 @@ export default function EventDetail() {
               </Reveal>
             ) : null}
 
+            {/* Podcast 4-Step Guest Journey & Deliverables */}
+            {isPodcast && podcast?.steps?.length > 0 && (
+              <div id="how-it-works" className="mt-14 scroll-mt-28">
+                <Reveal>
+                  <div className="card p-8 sm:p-11">
+                    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                      <div>
+                        <span className="eyebrow">Simple 4-step journey</span>
+                        <h2 className="text-2xl font-extrabold text-brand-purple sm:text-3xl">
+                          How it works for guests
+                        </h2>
+                      </div>
+                      <span className="rounded-full bg-brand-pink/10 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wider text-brand-pink">
+                        Apply → Prep → Record → Publish
+                      </span>
+                    </div>
+
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      {podcast.steps.map((st) => (
+                        <div
+                          key={st.step}
+                          className="group relative rounded-2xl border border-brand-purple/10 bg-cream/70 p-6 transition-all duration-300 hover:border-brand-pink/40 hover:bg-white hover:shadow-soft"
+                        >
+                          <div className="mb-4 flex items-center justify-between">
+                            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-gradient font-display text-sm font-black text-white shadow-glow">
+                              {st.step}
+                            </span>
+                            <span className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink-muted">
+                              Step {st.step}
+                            </span>
+                          </div>
+                          <h3 className="text-lg font-extrabold text-brand-purple group-hover:text-brand-violet transition-colors">
+                            {st.title}
+                          </h3>
+                          <p className="mt-2.5 text-sm leading-relaxed text-ink-soft">
+                            {st.description}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            )}
+
+            {isPodcast && podcast?.deliverables?.length > 0 && (
+              <div className="mt-14">
+                <Reveal>
+                  <div className="card p-8 sm:p-11">
+                    <span className="eyebrow">What you receive</span>
+                    <h2 className="mb-3 text-2xl font-extrabold text-brand-purple sm:text-3xl">
+                      Broadcast-grade production &amp; global reach
+                    </h2>
+                    <p className="mb-8 text-[15px] leading-relaxed text-ink-soft">
+                      Every featured guest walks away with cinema-quality media assets designed to amplify your credibility and message year-round.
+                    </p>
+
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      {podcast.deliverables.map((item, idx) => (
+                        <div
+                          key={item.title}
+                          className="flex gap-4 rounded-2xl border border-brand-purple/10 bg-white p-5 transition-all duration-300 hover:border-brand-pink/40 hover:shadow-soft"
+                        >
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-purple/[0.06] text-brand-pink">
+                            {idx === 0 ? (
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polygon points="23 7 16 12 23 17 23 7" /><rect x="1" y="5" width="15" height="14" rx="2" ry="2" /></svg>
+                            ) : idx === 1 ? (
+                              <MicIcon width="22" height="22" />
+                            ) : idx === 2 ? (
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" /><line x1="7" y1="2" x2="7" y2="22" /><line x1="17" y1="2" x2="17" y2="22" /><line x1="2" y1="12" x2="22" y2="12" /><line x1="2" y1="7" x2="7" y2="7" /><line x1="2" y1="17" x2="7" y2="17" /><line x1="17" y1="17" x2="22" y2="17" /><line x1="17" y1="7" x2="22" y2="7" /></svg>
+                            ) : (
+                              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                            )}
+                          </div>
+                          <div className="min-w-0">
+                            <h3 className="text-[15px] font-extrabold text-brand-purple">
+                              {item.title}
+                            </h3>
+                            <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-soft">
+                              {item.description}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            )}
+
             {/* Scientific Sessions & Tracks */}
             {tracks.length > 0 && (
               <div id="sessions" className="mt-14 scroll-mt-28">
@@ -380,18 +579,20 @@ export default function EventDetail() {
                   <div className="card p-8 sm:p-11">
                     <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
                       <div>
-                        <span className="eyebrow">Scope & Scientific Tracks</span>
+                        <span className="eyebrow">{isPodcast ? 'Episode Themes' : 'Scope & Scientific Tracks'}</span>
                         <h2 className="text-2xl font-extrabold text-brand-purple sm:text-3xl">
-                          Conference Sessions & Topics
+                          {isPodcast ? 'Conversation Topics We Explore' : 'Conference Sessions & Topics'}
                         </h2>
                       </div>
                       <span className="rounded-full bg-brand-purple/[0.07] px-4 py-1.5 text-xs font-bold text-brand-purple">
-                        {tracks.length} sessions
+                        {tracks.length} {isPodcast ? 'themes' : 'sessions'}
                       </span>
                     </div>
 
                     <p className="mb-8 text-[15px] leading-relaxed text-ink-soft">
-                      The summit welcomes abstracts, research presentations, clinical innovations, and case discussions across the following thematic sessions:
+                      {isPodcast
+                        ? 'Every episode dives deep into real stories, actionable frameworks, and transformative perspectives across these core pillars:'
+                        : 'The summit welcomes abstracts, research presentations, clinical innovations, and case discussions across the following thematic sessions:'}
                     </p>
 
                     <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
@@ -413,19 +614,89 @@ export default function EventDetail() {
                     <div className="mt-10 rounded-2xl bg-brand-purple/[0.04] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 border border-brand-purple/10">
                       <div>
                         <h4 className="text-base font-extrabold text-brand-purple">
-                          Interested in presenting in one of these sessions?
+                          {isPodcast
+                            ? 'Have a compelling story or insight to share?'
+                            : 'Interested in presenting in one of these sessions?'}
                         </h4>
                         <p className="mt-1 text-[13px] text-ink-soft">
-                          Submit an abstract or register as a speaker to share your research and insights with global peers.
+                          {isPodcast
+                            ? 'Pitch your episode topic or reserve a backstage / remote 4K studio recording slot with our podcast team.'
+                            : 'Submit an abstract or register as a speaker to share your research and insights with global peers.'}
                         </p>
                       </div>
                       <Link
                         to="/contact"
-                        state={{ subject: `${event.title} - Session Proposal` }}
+                        state={{ subject: `${event.title} - ${isPodcast ? 'Guest Application' : 'Session Proposal'}` }}
                         className="btn-primary shrink-0 !py-3 !px-6 !text-xs whitespace-nowrap"
                       >
-                        Submit abstract
+                        {isPodcast ? 'Apply as a Guest' : 'Submit abstract'}
                       </Link>
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            )}
+
+            {/* Podcast: Who Should Join + Official Website Callout */}
+            {isPodcast && podcast?.audience?.length > 0 && (
+              <div className="mt-14">
+                <Reveal>
+                  <div className="card p-8 sm:p-11">
+                    <span className="eyebrow">Who is this for?</span>
+                    <h2 className="mb-7 text-2xl font-extrabold text-brand-purple sm:text-3xl">
+                      Built for leaders, speakers &amp; changemakers
+                    </h2>
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      {podcast.audience.map((a) => (
+                        <div
+                          key={a.role}
+                          className="rounded-2xl border border-brand-purple/10 bg-cream/60 p-5"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-pink/15 text-brand-pink">
+                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                            </span>
+                            <h3 className="text-[15px] font-extrabold text-brand-purple">{a.role}</h3>
+                          </div>
+                          <p className="mt-2.5 pl-8 text-[13.5px] leading-relaxed text-ink-soft">
+                            {a.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </Reveal>
+              </div>
+            )}
+
+            {isPodcast && podcast?.website && (
+              <div className="mt-14">
+                <Reveal>
+                  <div className="relative overflow-hidden rounded-3xl border border-brand-pink/30 bg-gradient-to-br from-brand-purpleDeep via-brand-purple to-[#360a52] p-8 sm:p-10 text-white shadow-lift">
+                    <div className="noise pointer-events-none absolute inset-0 opacity-40" />
+                    <div className="orb -right-16 -top-16 h-56 w-56 bg-brand-pink/30" />
+                    <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="max-w-xl">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-pink">
+                          <SoundWave />
+                          Official Podcast Website
+                        </span>
+                        <h3 className="mt-3 font-display text-2xl font-black text-white sm:text-3xl">
+                          Explore Episodes on {podcast.websiteDisplay}
+                        </h3>
+                        <p className="mt-2.5 text-sm leading-relaxed text-white/80">
+                          Watch full 4K conversations, discover inspiring guests from around the world, and browse the latest episodes directly on our dedicated podcast platform.
+                        </p>
+                      </div>
+                      <a
+                        href={podcast.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-white shrink-0 whitespace-nowrap"
+                      >
+                        Visit {podcast.websiteDisplay}
+                        <ExternalIcon />
+                      </a>
                     </div>
                   </div>
                 </Reveal>
@@ -488,11 +759,10 @@ export default function EventDetail() {
                         type="button"
                         onClick={() => setDay(i)}
                         aria-pressed={day === i}
-                        className={`shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold transition-all duration-300 ${
-                          day === i
+                        className={`shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold transition-all duration-300 ${day === i
                             ? 'bg-brand-gradient text-white shadow-glow'
                             : 'bg-white text-brand-purple ring-1 ring-brand-purple/12 hover:ring-brand-pink/40'
-                        }`}
+                          }`}
                       >
                         {d.label}
                       </button>
@@ -526,13 +796,12 @@ export default function EventDetail() {
 
                           <div className="relative flex shrink-0 flex-col items-center">
                             <span
-                              className={`mt-1.5 h-3 w-3 rounded-full ring-4 transition-all ${
-                                brk
+                              className={`mt-1.5 h-3 w-3 rounded-full ring-4 transition-all ${brk
                                   ? 'bg-ink-muted/40 ring-ink-muted/10'
                                   : open
                                     ? 'bg-white ring-brand-purple/15'
                                     : 'bg-brand-pink ring-brand-pink/15'
-                              }`}
+                                }`}
                             />
                             {i < days[day].sessions.length - 1 && (
                               <span className="mt-1 w-px flex-1 bg-gradient-to-b from-brand-purple/15 to-transparent" />
@@ -560,9 +829,8 @@ export default function EventDetail() {
                               </div>
                             ) : (
                               <p
-                                className={`text-[15px] font-bold leading-snug ${
-                                  brk ? 'text-ink-soft' : open ? 'text-ink-muted' : 'text-brand-purple'
-                                }`}
+                                className={`text-[15px] font-bold leading-snug ${brk ? 'text-ink-soft' : open ? 'text-ink-muted' : 'text-brand-purple'
+                                  }`}
                               >
                                 {s.title}
                               </p>
@@ -616,7 +884,7 @@ export default function EventDetail() {
               </div>
             </div>
             {/* Venue & Co-located cards grid */}
-            {(event.location || event.venue || siblings.length > 0) && (
+            {!isPodcast && (event.location || event.venue || siblings.length > 0) && (
               <div className="mt-14">
                 <div className={`grid gap-6 ${(event.location || event.venue) && siblings.length > 0 ? 'md:grid-cols-2' : 'grid-cols-1'}`}>
                   {/* Venue */}
@@ -695,55 +963,131 @@ export default function EventDetail() {
 
           {/* ---------------- SIDEBAR ---------------- */}
           <aside id="tickets" className="scroll-mt-28 lg:sticky lg:top-28">
-            <div className="card overflow-hidden">
-              <div className="relative bg-brand-gradient p-7 text-white">
-                <div className="noise absolute inset-0" />
-                <div className="relative">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/70">
-                    Registration
-                  </p>
-                  <p className="mt-1 font-display text-2xl font-black">
-                    Passes & Pricing
+            {isPodcast && podcast ? (
+              <div className="card overflow-hidden">
+                <div className="relative bg-brand-gradient p-7 text-white">
+                  <div className="noise absolute inset-0" />
+                  <div className="relative">
+                    <p className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.24em] text-white/80">
+                      <SoundWave barClass="bg-white" />
+                      Special Podcast Event
+                    </p>
+                    <p className="mt-1.5 font-display text-2xl font-black">
+                      Guest &amp; Listener Hub
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="divide-y divide-black/5">
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Website</span>
+                    <a
+                      href={podcast.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-brand-pink hover:text-brand-violet"
+                    >
+                      {podcast.websiteDisplay}
+                      <ExternalIcon width="12" height="12" />
+                    </a>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Host</span>
+                    <span className="text-[13px] font-extrabold text-brand-purple">{podcast.host}</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Session</span>
+                    <span className="text-[13px] font-bold text-ink">{podcast.duration}</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Format</span>
+                    <span className="text-right text-[13px] font-bold text-ink">4K Video &amp; Audio</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Recording</span>
+                    <span className="text-right text-[13px] font-bold text-ink">Backstage &amp; Remote</span>
+                  </li>
+                  <li className="flex items-center justify-between gap-4 px-6 py-3.5">
+                    <span className="text-[12px] font-bold uppercase tracking-wider text-ink-muted">Platforms</span>
+                    <span className="text-right text-[13px] font-bold text-brand-violet">YouTube · Spotify · Apple</span>
+                  </li>
+                </ul>
+
+                <div className="space-y-3 border-t border-black/5 p-6">
+                  <a
+                    href={podcast.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary w-full"
+                  >
+                    Visit {podcast.websiteDisplay}
+                    <ExternalIcon />
+                  </a>
+                  <Link
+                    to="/contact"
+                    state={{ subject: `${event.title} - Guest Application` }}
+                    className="btn-ghost w-full"
+                  >
+                    <MicIcon />
+                    Apply to Be a Guest
+                  </Link>
+                  <p className="pt-2 flex items-start gap-2 text-[11px] leading-relaxed text-ink-muted">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-brand-pink"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg>
+                    No scripts required. Includes editorial prep call, full 4K production, and shareable social clips.
                   </p>
                 </div>
               </div>
-
-              {event.tickets?.length > 0 ? (
-                <>
-                  {event.sharedTicketsFrom && (
-                    <p className="border-b border-black/5 bg-brand-purple/[0.04] px-6 py-3 text-[11px] leading-relaxed text-ink-soft">
-                      Pricing published for the co-located <strong>{event.sharedTicketsFrom}</strong>.
-                      Confirm on enquiry.
+            ) : (
+              <div className="card overflow-hidden">
+                <div className="relative bg-brand-gradient p-7 text-white">
+                  <div className="noise absolute inset-0" />
+                  <div className="relative">
+                    <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-white/70">
+                      Registration
                     </p>
-                  )}
-                  <ul className="divide-y divide-black/5">
-                    {event.tickets.map((t) => (
-                      <li key={t.name} className="flex items-center justify-between gap-4 px-6 py-4">
-                        <span className="text-[13px] font-semibold leading-snug text-ink">{t.name}</span>
-                        <span className="shrink-0 font-display text-base font-black text-brand-violet">
-                          {t.price}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </>
-              ) : (
-                <p className="px-6 py-7 text-sm leading-relaxed text-ink-soft">
-                  Ticket tiers for this congress have not been published yet. Send us an enquiry and
-                  we will share pricing, group rates and accommodation add-ons.
-                </p>
-              )}
+                    <p className="mt-1 font-display text-2xl font-black">
+                      Passes & Pricing
+                    </p>
+                  </div>
+                </div>
 
-              <div className="border-t border-black/5 p-6">
-                <Link to="/contact" state={{ subject: event.title }} className="btn-primary w-full">
-                  Register interest
-                </Link>
-                <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-ink-muted">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-brand-pink"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg>
-                  100% refund policy. Virtual attendance available as a backup to in-person.
-                </p>
+                {event.tickets?.length > 0 ? (
+                  <>
+                    {event.sharedTicketsFrom && (
+                      <p className="border-b border-black/5 bg-brand-purple/[0.04] px-6 py-3 text-[11px] leading-relaxed text-ink-soft">
+                        Pricing published for the co-located <strong>{event.sharedTicketsFrom}</strong>.
+                        Confirm on enquiry.
+                      </p>
+                    )}
+                    <ul className="divide-y divide-black/5">
+                      {event.tickets.map((t) => (
+                        <li key={t.name} className="flex items-center justify-between gap-4 px-6 py-4">
+                          <span className="text-[13px] font-semibold leading-snug text-ink">{t.name}</span>
+                          <span className="shrink-0 font-display text-base font-black text-brand-violet">
+                            {t.price}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : (
+                  <p className="px-6 py-7 text-sm leading-relaxed text-ink-soft">
+                    Ticket tiers for this congress have not been published yet. Send us an enquiry and
+                    we will share pricing, group rates and accommodation add-ons.
+                  </p>
+                )}
+
+                <div className="border-t border-black/5 p-6">
+                  <Link to="/contact" state={{ subject: event.title }} className="btn-primary w-full">
+                    Register interest
+                  </Link>
+                  <p className="mt-4 flex items-start gap-2 text-[11px] leading-relaxed text-ink-muted">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0 text-brand-pink"><path d="M9 12l2 2 4-4" /><circle cx="12" cy="12" r="10" /></svg>
+                    100% refund policy. Virtual attendance available as a backup to in-person.
+                  </p>
+                </div>
               </div>
-            </div>
+            )}
           </aside>
         </div>
       </section>
@@ -757,7 +1101,7 @@ export default function EventDetail() {
               .filter((e) => e.slug !== event.slug)
               .slice(0, 3)
               .map((e, i) => (
-                <Reveal key={e.slug} delay={i * 90}>
+                <Reveal key={e.slug} delay={i * 90} className="h-full">
                   <EventCard event={e} />
                 </Reveal>
               ))}

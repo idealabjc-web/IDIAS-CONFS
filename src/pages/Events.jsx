@@ -7,7 +7,15 @@ import Reveal from '../components/Reveal.jsx'
 import { byDate } from '../lib/events.js'
 
 export default function Events() {
-  const events = useMemo(() => [...(content.events || [])].sort(byDate), [])
+  const events = useMemo(() => {
+    const all = [...(content.events || [])]
+    const podcasts = all.filter((e) => e.isPodcast)
+    const regular = all.filter((e) => !e.isPodcast).sort(byDate)
+    if (podcasts.length) {
+      regular.splice(Math.min(1, regular.length), 0, ...podcasts)
+    }
+    return regular
+  }, [])
   const [q, setQ] = useState('')
   const [city, setCity] = useState('all')
   const [year, setYear] = useState('all')
@@ -28,11 +36,14 @@ export default function Events() {
 
   const filtered = events.filter((e) => {
     const isVirt = Boolean(e.isVirtual || e.virtual)
+    const query = q.toLowerCase()
     const okQ =
       !q ||
-      e.title.toLowerCase().includes(q.toLowerCase()) ||
-      (e.location || '').toLowerCase().includes(q.toLowerCase()) ||
-      (isVirt && ('virtual'.includes(q.toLowerCase()) || 'online'.includes(q.toLowerCase())))
+      e.title.toLowerCase().includes(query) ||
+      (e.subtitle || '').toLowerCase().includes(query) ||
+      (e.location || '').toLowerCase().includes(query) ||
+      (e.isPodcast && ('podcast'.includes(query) || 'dr p'.includes(query) || 'drp'.includes(query))) ||
+      (isVirt && ('virtual'.includes(query) || 'online'.includes(query)))
     const okCity = city === 'all' || e.location === city
     const okYear = year === 'all' || (e.date || '').includes(year)
     const okFormat =
@@ -122,7 +133,7 @@ export default function Events() {
           {filtered.length > 0 ? (
             <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
               {filtered.map((e, i) => (
-                <Reveal key={e.slug} delay={(i % 3) * 90}>
+                <Reveal key={e.slug} delay={(i % 3) * 90} className="h-full">
                   <EventCard event={e} />
                 </Reveal>
               ))}

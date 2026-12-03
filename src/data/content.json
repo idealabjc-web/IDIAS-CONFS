@@ -191,6 +191,25 @@
       "sharedTicketsFrom": "Quantum Summit on Spirituality, Mental Wellbeing & Resilience Psychology (Q.S.M.R.P)"
     },
     {
+      "slug": "dr-p-podcast",
+      "title": "DR P Podcast Series",
+      "subtitle": "Unscripted conversations with global leaders, keynote speakers & visionary voices.",
+      "image": "https://images.unsplash.com/photo-1709846486154-f9172678be6f?auto=format&fit=crop&w=1200&q=80",
+      "date": null,
+      "location": null,
+      "isPodcast": true,
+      "externalUrl": "https://www.drppodcastseries.com/event",
+      "badgeLabel": "Featured Podcast",
+      "ctaLabel": "Explore Podcast Event",
+      "time": null,
+      "timezone": null,
+      "description": [],
+      "tickets": [],
+      "days": [],
+      "sessions": [],
+      "hasDetail": false
+    },
+    {
       "slug": "quantum-qsmrp",
       "title": "Quantum Summit on Spirituality, Mental Wellbeing & Resilience Psychology (Q.S.M.R.P)",
       "image": "/img/2023_01_PPMH-1024x662.png",
@@ -5375,6 +5394,128 @@
         "address": "257 Rue de Vaugirard,\n75015 Paris, France",
         "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Novotel+Paris+Vaugirard+Montparnasse+257+Rue+de+Vaugirard+75015+Paris+France"
       }
+    },
+    {
+      "slug": "drp-podcast-series-live-experience",
+      "isSpecial": true,
+      "eventType": "podcast",
+      "badge": "Special Event · Podcast",
+      "title": "Dr. P Podcast Series — Live Studio & Global Guest Experience",
+      "subtitle": "Unscripted backstage & 4K studio conversations with global leaders, keynote speakers, and changemakers — broadcast worldwide.",
+      "summary": "Step behind the microphone at our global summits or join our 4K remote studio for an unscripted 40-minute conversation published on YouTube, Spotify, Apple Podcasts & drppodcastseries.com.",
+      "image": "/img/drp-podcast-special-event.svg",
+      "date": "Ongoing Series · 2026 – 2027",
+      "location": "Global Summits & Virtual Studio",
+      "isVirtual": true,
+      "time": "~40-Min Studio Sessions",
+      "timezone": "Backstage & Remote 4K",
+      "externalUrl": "https://drppodcastseries.com",
+      "externalLabel": "drppodcastseries.com",
+      "theme": "Real Stories. Unscripted Leadership. Global Impact — Recorded Before the Stage Lights Turn On.",
+      "about": [
+        "The Dr. P Podcast Series (drppodcastseries.com) is our flagship special broadcast event created for keynote speakers, founders, clinicians, researchers, and visionary leaders across the i-DIAS global community.",
+        "Unlike a formal conference talk, this is a relaxed, unscripted 40-minute one-on-one conversation focused on the human story behind your expertise — your breakthroughs, leadership philosophy, challenges overcome, and ideas shaping the future.",
+        "Guests can record live on location in our pop-up studio backstage at flagship i-DIAS summits (Dubai, Paris, New York, Tokyo, Toronto & Miami) or connect seamlessly from anywhere via our 4K remote studio. Our production team takes care of preparation, multi-angle filming, studio mastering, social highlight clips, and global distribution."
+      ],
+      "tracks": [
+        "Conscious & Visionary Leadership",
+        "Mental Health, Trauma Recovery & Inner Freedom",
+        "Neuroscience, Occupational Wellness & Burnout Prevention",
+        "Personal Transformation & Re-Authoring Identity",
+        "Women's Empowerment, Grit & Breaking Barriers",
+        "AI, Innovation & The Future of Finance",
+        "Humanistic & Servant Leadership",
+        "Purpose, Resilience & Community Care",
+        "Systems, Structure & Sustainable Growth"
+      ],
+      "podcast": {
+        "website": "https://drppodcastseries.com",
+        "websiteDisplay": "drppodcastseries.com",
+        "host": "Dr. P",
+        "duration": "~40 Minutes (Unscripted)",
+        "format": "4K Multi-Angle Video & Studio Audio",
+        "recordingMode": "Live Backstage at Summits & Remote 4K Studio",
+        "platforms": [
+          {
+            "name": "YouTube",
+            "detail": "4K Multi-Angle Video"
+          },
+          {
+            "name": "Spotify",
+            "detail": "Global Audio & Video"
+          },
+          {
+            "name": "Apple Podcasts",
+            "detail": "Worldwide Audio Feed"
+          },
+          {
+            "name": "drppodcastseries.com",
+            "detail": "Official Episode Hub"
+          }
+        ],
+        "steps": [
+          {
+            "step": "01",
+            "title": "Apply & Pitch Your Story",
+            "description": "Submit a brief guest enquiry sharing your background, key message, and preferred topic."
+          },
+          {
+            "step": "02",
+            "title": "Editorial Prep Call",
+            "description": "Meet our producers to align on conversation themes — no rigid scripts, just authentic dialogue."
+          },
+          {
+            "step": "03",
+            "title": "40-Min Studio Recording",
+            "description": "Record live backstage at an i-DIAS global summit or from your space in crisp 4K cinema video & audio."
+          },
+          {
+            "step": "04",
+            "title": "Global Broadcast & Clips",
+            "description": "Your episode launches on YouTube, Spotify, Apple Podcasts & drppodcastseries.com with shareable reels."
+          }
+        ],
+        "deliverables": [
+          {
+            "title": "4K Multi-Angle Video Episode",
+            "description": "Cinema-grade filming, color grading, and professional editing that elevates your personal and executive brand."
+          },
+          {
+            "title": "Global Multi-Platform Audio",
+            "description": "Broadcast-mastered audio distributed across Spotify, Apple Podcasts, and major listening apps worldwide."
+          },
+          {
+            "title": "Social Media Highlight Reels",
+            "description": "Ready-to-post vertical video clips and standout moments crafted for LinkedIn, Instagram Reels & YouTube Shorts."
+          },
+          {
+            "title": "Permanent Feature on drppodcastseries.com",
+            "description": "A dedicated episode spotlight with your bio, key takeaways, and direct links to your work or organization."
+          }
+        ],
+        "audience": [
+          {
+            "role": "Keynote Speakers & Panelists",
+            "detail": "Turn your conference stage momentum into a lasting, searchable global broadcast."
+          },
+          {
+            "role": "Founders, Executives & Innovators",
+            "detail": "Share the real lessons, frameworks, and vision powering your company and industry."
+          },
+          {
+            "role": "Clinicians, Coaches & Wellness Experts",
+            "detail": "Bring practical guidance on mental health, neuroscience, healing, and resilience to global listeners."
+          },
+          {
+            "role": "Authors & Changemakers",
+            "detail": "Amplify your book, research, or social mission to an engaged international community."
+          }
+        ]
+      },
+      "tickets": [],
+      "days": [],
+      "sessions": [],
+      "hasDetail": true
     }
   ],
   "speakers": [

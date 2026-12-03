@@ -101,7 +101,7 @@ export default function Home() {
 
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {featured.map((e, i) => (
-              <Reveal key={e.slug} delay={(i % 3) * 100}>
+              <Reveal key={e.slug} delay={(i % 3) * 100} className="h-full">
                 <EventCard event={e} />
               </Reveal>
             ))}
