@@ -1,7 +1,10 @@
+import { useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import Img from './Img.jsx'
 import { SoundWave, MicIcon, ExternalIcon } from './SpecialPodcastBanner.jsx'
 import { isPast } from '../lib/events.js'
+import { openCalendlyWidget } from '../lib/calendly.js'
 
 export function Pin(props) {
   return (
@@ -68,13 +71,22 @@ function CardLink({ event, className, children }) {
   )
 }
 
+const DRP_CALENDLY_URL = 'https://calendly.com/drppodcasts/30min'
+
 export default function EventCard({ event, featured = false }) {
+  const [fallbackModal, setFallbackModal] = useState(false)
   const badge = dateBadge(event.date)
   const past = isPast(event)
   const isSpecial = Boolean(event.isSpecial || event.isPodcast || event.eventType === 'podcast')
   const isPodcast = Boolean(event.isPodcast || event.eventType === 'podcast' || event.podcast)
   const isVirtual = Boolean(event.isVirtual || event.virtual)
   const isExternalCard = Boolean(event.isPodcast && event.externalUrl)
+  const calendlyUrl = event.calendlyUrl || (isPodcast ? DRP_CALENDLY_URL : null)
+
+  const handleScheduleClick = async () => {
+    const opened = await openCalendlyWidget(calendlyUrl)
+    if (!opened) setFallbackModal(true)
+  }
 
   return (
     <article
@@ -174,52 +186,71 @@ export default function EventCard({ event, featured = false }) {
           ) : null}
         </div>
 
-        <h3 className={`font-extrabold leading-snug transition-colors duration-300 ${past ? 'text-ink-soft group-hover:text-brand-purple' : 'text-brand-purple group-hover:text-brand-violet'} ${featured ? 'text-xl' : 'text-[16px] xl:text-[17px]'}`}>
-          <CardLink event={event}>
-            {event.presenter ? (
-              <>
-                <span className="block text-[11px] font-black uppercase tracking-[0.26em] text-brand-violet">
-                  {event.presenter}
-                </span>
-                <span className="block text-[11px] font-medium lowercase tracking-[0.14em] text-ink-soft">
-                  presents
-                </span>
-                <span className="mt-1 block">
-                  {event.displayTitle || event.title}
-                </span>
-              </>
-            ) : (
-              event.title
-            )}
-          </CardLink>
+        <h3 className={`font-extrabold leading-snug transition-colors duration-300 ${calendlyUrl && !past ? 'line-clamp-2' : ''} ${past ? 'text-ink-soft group-hover:text-brand-purple' : 'text-brand-purple group-hover:text-brand-violet'} ${featured ? 'text-xl' : 'text-[16px] xl:text-[17px]'}`}>
+          <CardLink event={event}>{event.displayTitle || event.title}</CardLink>
         </h3>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+        <div className="mt-auto flex flex-col gap-2 pt-4">
+          {calendlyUrl && !past && (
+            <button
+              type="button"
+              onClick={handleScheduleClick}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-brand-gradient px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white shadow-glow transition-all duration-300 hover:-translate-y-0.5 hover:shadow-glowLg"
+            >
+              <Cal width="12" height="12" />
+              <span>Schedule a Call Now</span>
+            </button>
+          )}
+
           <CardLink
             event={event}
-            className={`inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors ${past ? 'text-ink-soft hover:text-brand-purple' : 'text-brand-purple hover:text-brand-pink'}`}
+            className={`inline-flex w-full items-center justify-center gap-2 rounded-full border px-4 py-2 text-[11px] font-extrabold uppercase tracking-[0.12em] transition-all duration-300 ${
+              past
+                ? 'border-black/10 bg-black/[0.03] text-ink-soft hover:border-brand-purple/30 hover:bg-brand-purple hover:text-white'
+                : 'border-brand-purple/20 bg-brand-purple/[0.04] text-brand-purple hover:border-brand-pink hover:bg-brand-pink hover:text-white'
+            }`}
           >
-            {past ? 'View archive' : 'View details'}
+            <span>{past ? 'View archive' : 'View details'}</span>
             {isExternalCard ? (
-              <ExternalIcon width="13" height="13" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              <ExternalIcon width="12" height="12" className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             ) : (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" className="transition-transform duration-300 group-hover:translate-x-1"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
             )}
           </CardLink>
-
-          {!isExternalCard && event.externalUrl && (
-            <a
-              href={event.externalUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-brand-pink transition-colors hover:text-brand-violet"
-            >
-              <span>{event.externalLabel || 'Website'}</span>
-              <ExternalIcon width="11" height="11" />
-            </a>
-          )}
         </div>
       </div>
+
+      {fallbackModal &&
+        typeof document !== 'undefined' &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Schedule a call with Dr P Podcast"
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-brand-purpleDeep/75 p-4 backdrop-blur-sm"
+            onClick={() => setFallbackModal(false)}
+          >
+            <div
+              className="relative h-[85vh] w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                aria-label="Close scheduler"
+                onClick={() => setFallbackModal(false)}
+                className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-brand-purpleDeep/85 text-white transition hover:bg-brand-pink"
+              >
+                ✕
+              </button>
+              <iframe
+                src={`${calendlyUrl}?embed_domain=${encodeURIComponent(window.location.hostname)}&embed_type=Inline&hide_gdpr_banner=1`}
+                title="Schedule a Call — Dr P Podcast"
+                className="h-full w-full border-0"
+              />
+            </div>
+          </div>,
+          document.body,
+        )}
     </article>
   )
 }
