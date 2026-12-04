@@ -3,7 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom'
 import content from '../data/content.json'
 import {
   getEvent, startDate, groupSessions, isBreak, isOpenSlot,
-  sessionSpeaker, sessionRole, lowestPrice, coLocated,
+  sessionSpeaker, sessionRole, lowestPrice, coLocated, byDate, isPast,
 } from '../lib/events.js'
 import Img from '../components/Img.jsx'
 import Reveal from '../components/Reveal.jsx'
@@ -760,8 +760,8 @@ export default function EventDetail() {
                         onClick={() => setDay(i)}
                         aria-pressed={day === i}
                         className={`shrink-0 rounded-full px-5 py-2.5 text-[13px] font-bold transition-all duration-300 ${day === i
-                            ? 'bg-brand-gradient text-white shadow-glow'
-                            : 'bg-white text-brand-purple ring-1 ring-brand-purple/12 hover:ring-brand-pink/40'
+                          ? 'bg-brand-gradient text-white shadow-glow'
+                          : 'bg-white text-brand-purple ring-1 ring-brand-purple/12 hover:ring-brand-pink/40'
                           }`}
                       >
                         {d.label}
@@ -797,10 +797,10 @@ export default function EventDetail() {
                           <div className="relative flex shrink-0 flex-col items-center">
                             <span
                               className={`mt-1.5 h-3 w-3 rounded-full ring-4 transition-all ${brk
-                                  ? 'bg-ink-muted/40 ring-ink-muted/10'
-                                  : open
-                                    ? 'bg-white ring-brand-purple/15'
-                                    : 'bg-brand-pink ring-brand-pink/15'
+                                ? 'bg-ink-muted/40 ring-ink-muted/10'
+                                : open
+                                  ? 'bg-white ring-brand-purple/15'
+                                  : 'bg-brand-pink ring-brand-pink/15'
                                 }`}
                             />
                             {i < days[day].sessions.length - 1 && (
@@ -810,7 +810,7 @@ export default function EventDetail() {
 
                           <div className="min-w-0 flex-1 pb-1">
                             {who ? (
-                              <div className="flex items-center gap-3.5">
+                              <div className={`flex gap-3.5 ${s.talk ? 'items-start' : 'items-center'}`}>
                                 {spProfile?.image && (
                                   <img
                                     src={spProfile.image}
@@ -825,6 +825,11 @@ export default function EventDetail() {
                                   <p className="mt-0.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-pink">
                                     {role}
                                   </p>
+                                  {s.talk && (
+                                    <p className="mt-1.5 text-[13.5px] font-medium leading-snug text-ink-soft">
+                                      “{s.talk}”
+                                    </p>
+                                  )}
                                 </div>
                               </div>
                             ) : (
@@ -1098,7 +1103,8 @@ export default function EventDetail() {
           <SectionTitle eyebrow="Keep exploring" title="Other upcoming congresses" />
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {content.events
-              .filter((e) => e.slug !== event.slug)
+              .filter((e) => e.slug !== event.slug && !isPast(e))
+              .sort(byDate)
               .slice(0, 3)
               .map((e, i) => (
                 <Reveal key={e.slug} delay={i * 90} className="h-full">

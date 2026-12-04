@@ -8,7 +8,7 @@ const NAV = [
   { label: 'Events', to: '/events' },
   { label: 'Speakers', to: '/speakers' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'Blueprints', to: '/speaker-blueprints' },
+  // { label: 'Blueprints', to: '/speaker-blueprints' },
   { label: 'Services', to: '/speaker-services' },
   { label: 'Testimonials', to: '/testimonials' },
   { label: 'About', to: '/about-us' },

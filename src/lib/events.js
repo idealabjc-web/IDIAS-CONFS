@@ -25,12 +25,31 @@ export function startDate(event) {
   return Number.isNaN(d.getTime()) ? null : d
 }
 
-export function isUpcoming(event, now = new Date()) {
-  const d = startDate(event)
-  return d ? d.getTime() >= now.getTime() : true
+/**
+ * "20 Jul 2026 - 23 Jul 2026" -> Date for the last day (23:59:59.999 local).
+ * Falls back to startDate when only a single date is present.
+ */
+export function endDate(event) {
+  const str = String(event?.date || '')
+  const matches = [...str.matchAll(/(\d{1,2})\s+([A-Za-z]{3,})\s+(\d{4})/g)]
+  const last = matches[matches.length - 1]
+  if (!last) return null
+  const month = MONTHS[last[2].slice(0, 3).toLowerCase()]
+  if (month === undefined) return null
+  const d = new Date(Number(last[3]), month, Number(last[1]), 23, 59, 59, 999)
+  return Number.isNaN(d.getTime()) ? null : d
 }
 
-/** Sorts by start date, undated last. */
+export function isPast(event, now = new Date()) {
+  const d = endDate(event)
+  return d ? d.getTime() < now.getTime() : false
+}
+
+export function isUpcoming(event, now = new Date()) {
+  return !isPast(event, now)
+}
+
+/** Sorts by start date ascending, undated last. */
 export function byDate(a, b) {
   const da = startDate(a)
   const db = startDate(b)
@@ -38,6 +57,43 @@ export function byDate(a, b) {
   if (da) return -1
   if (db) return 1
   return 0
+}
+
+/** Sorts by start date descending (most recent first), undated last. */
+export function byDateDesc(a, b) {
+  const da = startDate(a)
+  const db = startDate(b)
+  if (da && db) return db - da
+  if (da) return -1
+  if (db) return 1
+  return 0
+}
+
+/**
+ * Places at most 1 podcast card per row of `cols` cards, inserting each
+ * podcast at column index `slot` within its row alongside regular conferences.
+ */
+export function interleavePodcasts(podcasts = [], regular = [], cols = 4, slot = 1) {
+  if (!podcasts.length) return [...regular]
+  const out = []
+  let r = 0
+  let p = 0
+  const regularPerRow = Math.max(1, cols - 1)
+
+  while (r < regular.length || p < podcasts.length) {
+    if (p < podcasts.length && r < regular.length) {
+      const rowRegular = regular.slice(r, r + regularPerRow)
+      r += rowRegular.length
+      const insertAt = Math.min(slot, rowRegular.length)
+      rowRegular.splice(insertAt, 0, podcasts[p++])
+      out.push(...rowRegular)
+    } else if (r < regular.length) {
+      out.push(regular[r++])
+    } else {
+      out.push(podcasts[p++])
+    }
+  }
+  return out
 }
 
 /** Minutes since midnight from "07:30 - 08:00". */

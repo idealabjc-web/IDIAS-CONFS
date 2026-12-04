@@ -2,10 +2,15 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import content from '../data/content.json'
 import { useScrollY, prefersReducedMotion } from '../hooks/useMotion.js'
+import { byDate, isPast } from '../lib/events.js'
 
 export default function Hero() {
   const slides = content.hero || []
-  const nextEvent = (content.events || [])[0]
+  const allEvents = content.events || []
+  const nextEvent =
+    allEvents.filter((e) => !e.isPodcast && !isPast(e)).sort(byDate)[0] ||
+    allEvents.find((e) => !e.isPodcast) ||
+    allEvents[0]
   const [i, setI] = useState(0)
   const y = useScrollY()
   const reduce = prefersReducedMotion()

@@ -4,17 +4,19 @@ import PageHero from '../components/PageHero.jsx'
 import EventCard from '../components/EventCard.jsx'
 import CTA from '../components/CTA.jsx'
 import Reveal from '../components/Reveal.jsx'
-import { byDate } from '../lib/events.js'
+import { byDate, byDateDesc, interleavePodcasts, isPast } from '../lib/events.js'
 
 export default function Events() {
-  const events = useMemo(() => {
+  const { events, heroImage } = useMemo(() => {
+    const now = new Date()
     const all = [...(content.events || [])]
-    const podcasts = all.filter((e) => e.isPodcast)
-    const regular = all.filter((e) => !e.isPodcast).sort(byDate)
-    if (podcasts.length) {
-      regular.splice(Math.min(1, regular.length), 0, ...podcasts)
+    const upcomingPodcasts = all.filter((e) => e.isPodcast && !isPast(e, now)).sort(byDate)
+    const upcomingRegular = all.filter((e) => !e.isPodcast && !isPast(e, now)).sort(byDate)
+    const pastAll = all.filter((e) => isPast(e, now)).sort(byDateDesc)
+    return {
+      events: [...interleavePodcasts(upcomingPodcasts, upcomingRegular, 4, 1), ...pastAll],
+      heroImage: (upcomingRegular[0] || all[0])?.image,
     }
-    return regular
   }, [])
   const [q, setQ] = useState('')
   const [city, setCity] = useState('all')
@@ -36,13 +38,15 @@ export default function Events() {
 
   const filtered = events.filter((e) => {
     const isVirt = Boolean(e.isVirtual || e.virtual)
+    const past = isPast(e)
     const query = q.toLowerCase()
     const okQ =
       !q ||
       e.title.toLowerCase().includes(query) ||
       (e.subtitle || '').toLowerCase().includes(query) ||
       (e.location || '').toLowerCase().includes(query) ||
-      (e.isPodcast && ('podcast'.includes(query) || 'dr p'.includes(query) || 'drp'.includes(query))) ||
+      (past && ('past'.includes(query) || 'completed'.includes(query) || 'archive'.includes(query))) ||
+      (e.isPodcast && ('podcast'.includes(query) || 'dr p'.includes(query) || 'drp'.includes(query) || 'vws'.includes(query) || 'v w s'.includes(query))) ||
       (isVirt && ('virtual'.includes(query) || 'online'.includes(query)))
     const okCity = city === 'all' || e.location === city
     const okYear = year === 'all' || (e.date || '').includes(year)
@@ -53,6 +57,14 @@ export default function Events() {
     return okQ && okCity && okYear && okFormat
   })
 
+  const upcomingFiltered = interleavePodcasts(
+    filtered.filter((e) => e.isPodcast && !isPast(e)),
+    filtered.filter((e) => !e.isPodcast && !isPast(e)),
+    4,
+    1,
+  )
+  const pastFiltered = filtered.filter((e) => isPast(e))
+
   const reset = () => { setQ(''); setCity('all'); setYear('all'); setFormat('all') }
   const active = q || city !== 'all' || year !== 'all' || format !== 'all'
 
@@ -62,11 +74,11 @@ export default function Events() {
         kicker="The calendar"
         title="Conferences & Summits"
         subtitle={`${events.length} international congresses on leadership, empowerment, mental wellbeing and resilience.`}
-        image={events[0]?.image}
+        image={heroImage}
       />
 
       <section className="py-16 lg:py-24">
-        <div className="container-x">
+        <div className="container-wide">
           {/* Filter bar */}
           <Reveal>
             <div className="card mb-12 flex flex-col gap-4 p-5 lg:flex-row lg:items-center">
@@ -121,7 +133,13 @@ export default function Events() {
 
           <div className="mb-10 flex items-center justify-between gap-4">
             <p className="text-sm font-semibold text-ink-soft">
-              Showing <span className="text-brand-pink">{filtered.length}</span> of {events.length} congresses
+              Showing <span className="text-brand-pink">{upcomingFiltered.length}</span> upcoming
+              {pastFiltered.length > 0 && (
+                <>
+                  {' '}· <span className="text-ink-muted">{pastFiltered.length} past</span>
+                </>
+              )}{' '}
+              of {events.length} congresses
             </p>
             {active && (
               <button type="button" onClick={reset} className="text-[13px] font-bold uppercase tracking-wider text-brand-purple hover:text-brand-pink">
@@ -131,13 +149,44 @@ export default function Events() {
           </div>
 
           {filtered.length > 0 ? (
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-              {filtered.map((e, i) => (
-                <Reveal key={e.slug} delay={(i % 3) * 90} className="h-full">
-                  <EventCard event={e} />
-                </Reveal>
-              ))}
-            </div>
+            <>
+              {upcomingFiltered.length > 0 && (
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                  {upcomingFiltered.map((e, i) => (
+                    <Reveal key={e.slug} delay={(i % 4) * 75} className="h-full">
+                      <EventCard event={e} />
+                    </Reveal>
+                  ))}
+                </div>
+              )}
+
+              {pastFiltered.length > 0 && (
+                <div className={upcomingFiltered.length > 0 ? 'mt-20 border-t border-black/10 pt-16' : ''}>
+                  <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                    <div>
+                      <span className="eyebrow">Archive</span>
+                      <h2 className="font-display text-2xl font-extrabold text-brand-purple sm:text-3xl">
+                        Past Conferences
+                      </h2>
+                      <p className="mt-2 text-sm text-ink-soft">
+                        Completed international summits and congresses.
+                      </p>
+                    </div>
+                    <span className="inline-flex items-center gap-2 rounded-full bg-black/[0.05] px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft ring-1 ring-black/10">
+                      {pastFiltered.length} completed
+                    </span>
+                  </div>
+
+                  <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                    {pastFiltered.map((e, i) => (
+                      <Reveal key={e.slug} delay={(i % 4) * 75} className="h-full">
+                        <EventCard event={e} />
+                      </Reveal>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
           ) : (
             <div className="card p-20 text-center">
               <p className="text-lg font-extrabold text-brand-purple">No congresses match that search.</p>

@@ -10,6 +10,7 @@ import Reveal from '../components/Reveal.jsx'
 import Parallax from '../components/Parallax.jsx'
 import Img from '../components/Img.jsx'
 import Stats from '../components/Stats.jsx'
+import { byDate, interleavePodcasts, isPast } from '../lib/events.js'
 
 const ICONS = {
   Networking: 'M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75',
@@ -20,7 +21,10 @@ const ICONS = {
 
 export default function Home() {
   const events = content.events || []
-  const featured = events.slice(0, 6)
+  const now = new Date()
+  const upcomingPodcasts = events.filter((e) => e.isPodcast && !isPast(e, now)).sort(byDate)
+  const upcomingRegular = events.filter((e) => !e.isPodcast && !isPast(e, now)).sort(byDate)
+  const featured = interleavePodcasts(upcomingPodcasts, upcomingRegular, 4, 1).slice(0, 8)
   const speakers = (content.speakers || []).slice(0, 10)
   const cities = new Set(events.map((e) => (e.location || '').split(',')[0].trim()).filter(Boolean))
 
@@ -83,7 +87,7 @@ export default function Home() {
 
       {/* ---------- Conferences ---------- */}
       <section className="py-24 lg:py-32">
-        <div className="container-x">
+        <div className="container-wide">
           <div className="mb-14 flex flex-wrap items-end justify-between gap-8">
             <SectionTitle
               align="left"
@@ -99,9 +103,9 @@ export default function Home() {
             </Reveal>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {featured.map((e, i) => (
-              <Reveal key={e.slug} delay={(i % 3) * 100} className="h-full">
+              <Reveal key={e.slug} delay={(i % 4) * 80} className="h-full">
                 <EventCard event={e} />
               </Reveal>
             ))}
