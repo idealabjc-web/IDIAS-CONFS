@@ -2769,11 +2769,11 @@
         },
         {
           "time": "10:00 - 10:30",
-          "title": "Keynote Speaker / Kyle Mathis"
+          "title": "Keynote Speaker Slot Available"
         },
         {
           "time": "10:30 - 11:00",
-          "title": "Keynote Speaker Slot Available"
+          "title": "Keynote Speaker / Kyle Mathis"
         },
         {
           "time": "11:00 - 11:30",
@@ -5463,6 +5463,16 @@
     }
   ],
   "speakers": [
+    {
+      "name": "Anne Essien",
+      "role": "Keynote Speaker",
+      "image": "/img/speakers/Anne-Essien.jpeg"
+    },
+    {
+      "name": "Varetta Huggins",
+      "role": "Keynote Speaker",
+      "image": "/img/speakers/Varetta-Huggins.jpeg"
+    },
     {
       "name": "Angela Anderson",
       "role": "Keynote Speaker",
