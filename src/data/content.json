@@ -5464,6 +5464,16 @@
   ],
   "speakers": [
     {
+      "name": "Angela Anderson",
+      "role": "Keynote Speaker",
+      "image": "/img/speakers/Angela-Anderson.jpeg"
+    },
+    {
+      "name": "Kyle Mathis",
+      "role": "Keynote Speaker",
+      "image": "/img/speakers/Kyle-Mathis.jpeg"
+    },
+    {
       "name": "Ilze Johnston",
       "role": "Keynote Speaker",
       "image": "/img/speakers/Ilze-Johnston.jpeg"
