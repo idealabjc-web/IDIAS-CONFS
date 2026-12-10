@@ -4,6 +4,13 @@ import content from '../data/content.json'
 import { useScrollY, prefersReducedMotion } from '../hooks/useMotion.js'
 import { byDate, isPast } from '../lib/events.js'
 
+const ASSOCIATED_PARTNERS = [
+  { name: 'Peercite Publishers — Open Access', logo: '/img/partners/peercite-publishers.png' },
+  { name: 'City University of Hong Kong (CityU)', logo: '/img/partners/cityu-hong-kong.png' },
+  { name: 'University College Cork, Ireland (UCC)', logo: '/img/partners/ucc-ireland.png' },
+  { name: 'The State University of New York (SUNY)', logo: '/img/partners/suny-new-york.png' },
+]
+
 export default function Hero() {
   const slides = content.hero || []
   const allEvents = content.events || []
@@ -62,65 +69,97 @@ export default function Hero() {
         style={{ animationDelay: '2.5s' }}
       />
 
-      {/* Copy */}
+      {/* Copy + Associated Partners */}
       <div
-        className="container-x relative z-10 flex min-h-[92svh] flex-col justify-center py-32"
+        className="container-x relative z-10 flex flex-col justify-center pb-24 pt-10 sm:pt-12 lg:min-h-[calc(100svh-84px)] lg:pb-28 lg:pt-12"
         style={{ transform: `translate3d(0, ${copyY}px, 0)`, opacity: fade }}
       >
-        <div className="max-w-4xl">
-          <span className="reveal is-in mb-6 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-white backdrop-blur-md">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute inline-flex h-full w-full animate-pulseRing rounded-full bg-brand-pink" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-pink" />
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-7 xl:col-span-7">
+            <span className="reveal is-in mb-5 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-white backdrop-blur-md">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-pulseRing rounded-full bg-brand-pink" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-pink" />
+              </span>
+              {content.events?.length || 0} Global Conferences
             </span>
-            {content.events?.length || 0} Global Conferences
-          </span>
 
-          <h1 className="h-hero text-white">
-            Where visionary women
-            <span className="mt-1 block text-gradient">lead the conversation</span>
-          </h1>
+            <h1 className="font-display text-[clamp(2.25rem,1.2rem+3.3vw,4.1rem)] font-black leading-[1.05] tracking-[-0.03em] text-white">
+              Where visionary women
+              <span className="mt-1 block text-gradient">lead the conversation</span>
+            </h1>
 
-          <p className="lede mt-8 max-w-2xl text-white/80">
-            i-DIAS brings together speakers, researchers and delegates from every discipline to set
-            the agenda, exchange ideas and build networks that outlast the conference.
-          </p>
+            <p className="lede mt-5 max-w-xl text-white/80">
+              i-DIAS brings together speakers, researchers and delegates from every discipline to set
+              the agenda, exchange ideas and build networks that outlast the conference.
+            </p>
 
-          <div className="mt-11 flex flex-wrap items-center gap-4">
-            <Link to="/events" className="btn-primary">Browse conferences</Link>
-            <Link to="/contact" className="btn-outline">Become a speaker</Link>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link to="/events" className="btn-primary">Browse conferences</Link>
+              <Link to="/contact" className="btn-outline">Become a speaker</Link>
+            </div>
+
+            {/* Next-up strip */}
+            {nextEvent && (
+              <div className="mt-9 max-w-xl">
+                <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.26em] text-white/45">
+                  Next on the calendar
+                </p>
+                <Link
+                  to={`/events/${nextEvent.slug}`}
+                  className="glass group flex items-center gap-4 p-3.5 transition-colors hover:border-brand-pink/50"
+                >
+                  <img
+                    src={nextEvent.image}
+                    alt=""
+                    className="h-14 w-20 shrink-0 rounded-xl object-cover"
+                    loading="lazy"
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-white">
+                      {nextEvent.title}
+                    </span>
+                    <span className="mt-1 block text-xs text-white/60">
+                      {nextEvent.date} &middot; {nextEvent.location}
+                    </span>
+                  </span>
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all group-hover:translate-x-1 group-hover:bg-brand-pink">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                  </span>
+                </Link>
+              </div>
+            )}
           </div>
 
-          {/* Next-up strip */}
-          {nextEvent && (
-            <div className="mt-16 max-w-xl">
-              <p className="mb-3 text-[11px] font-bold uppercase tracking-[0.26em] text-white/45">
-                Next on the calendar
-              </p>
-              <Link
-                to={`/events/${nextEvent.slug}`}
-                className="glass group flex items-center gap-5 p-4 transition-colors hover:border-brand-pink/50"
-              >
-                <img
-                  src={nextEvent.image}
-                  alt=""
-                  className="h-16 w-24 shrink-0 rounded-xl object-cover"
-                  loading="lazy"
-                />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-bold text-white">
-                    {nextEvent.title}
-                  </span>
-                  <span className="mt-1 block text-xs text-white/60">
-                    {nextEvent.date} &middot; {nextEvent.location}
-                  </span>
-                </span>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/10 text-white transition-all group-hover:bg-brand-pink group-hover:translate-x-1">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
-                </span>
-              </Link>
+          {/* Right: Associated Partners */}
+          <aside className="lg:col-span-5 xl:col-span-5">
+            <div className="glass relative overflow-hidden p-6 shadow-lift sm:p-7">
+              <div className="mb-5 flex items-center gap-2.5">
+                <span className="h-px w-6 bg-brand-pink" />
+                <p className="text-[11px] font-black uppercase tracking-[0.26em] text-white/90">
+                  Associated Partners
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                {ASSOCIATED_PARTNERS.map((partner) => (
+                  <div
+                    key={partner.name}
+                    title={partner.name}
+                    className="group flex h-24 items-center justify-center rounded-2xl bg-white p-3.5 shadow-soft ring-1 ring-white/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-glow sm:h-28 sm:p-4"
+                  >
+                    <img
+                      src={partner.logo}
+                      alt={partner.name}
+                      loading="eager"
+                      decoding="async"
+                      className="max-h-full max-w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
-          )}
+          </aside>
         </div>
       </div>
 
