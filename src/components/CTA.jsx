@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import content from '../data/content.json'
 import Reveal from './Reveal.jsx'
 import Parallax from './Parallax.jsx'
+import { CTAChristmasLayer } from '../christmas/index.js'
 
 export default function CTA() {
   const bg = (content.gallery || [])[6] || (content.gallery || [])[0]
@@ -16,6 +17,7 @@ export default function CTA() {
       <div className="absolute inset-0 bg-gradient-to-r from-brand-purpleDeep via-brand-purple/90 to-brand-violet/70" />
       <div className="noise absolute inset-0" />
       <div className="orb left-1/4 top-[-40%] h-[26rem] w-[26rem] animate-floaty bg-brand-pink/25" />
+      <CTAChristmasLayer />
 
       <div className="container-x relative z-10 flex flex-col items-center gap-10 py-20 text-center lg:flex-row lg:justify-between lg:py-24 lg:text-left">
         <Reveal variant="left" className="max-w-2xl">

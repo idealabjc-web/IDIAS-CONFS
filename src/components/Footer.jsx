@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import content from '../data/content.json'
 import Reveal from './Reveal.jsx'
+import { FooterChristmasLayer } from '../christmas/index.js'
 
 const SOCIALS = [
   { label: 'Facebook', href: 'https://www.facebook.com/', d: 'M15 3h-3a5 5 0 0 0-5 5v3H4v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1h3z' },
@@ -36,6 +37,7 @@ export default function Footer() {
       <div className="noise absolute inset-0" />
       <div className="orb -left-40 top-0 h-[26rem] w-[26rem] animate-floaty bg-brand-violet/25" />
       <div className="orb -right-32 bottom-0 h-[22rem] w-[22rem] animate-floaty bg-brand-pink/15" style={{ animationDelay: '3s' }} />
+      <FooterChristmasLayer />
 
       {/* newsletter */}
       <div className="relative border-b border-white/10">

@@ -1,0 +1,331 @@
+/* ============================================================================
+   IDIAS Luxury Christmas Theme Layer
+   100% scoped under html[data-theme="christmas"] so removing the attribute
+   restores the exact original website instantaneously with zero residue.
+   ============================================================================ */
+
+html[data-theme='christmas'] {
+  --xmas-evergreen: #0a251d;
+  --xmas-evergreen-mid: #133e30;
+  --xmas-crimson: #9f1b32;
+  --xmas-crimson-bright: #c92643;
+  --xmas-gold: #d4af37;
+  --xmas-gold-light: #f4e2ad;
+  --xmas-gold-soft: rgba(212, 175, 55, 0.24);
+  --xmas-gold-glow: rgba(212, 175, 55, 0.36);
+  --xmas-ivory: #fdfaf3;
+  --xmas-snow: #f8fbff;
+}
+
+/* ---------- Refined scrollbar & selection ---------- */
+html[data-theme='christmas'] ::selection {
+  background: var(--xmas-crimson);
+  color: #fff;
+}
+
+html[data-theme='christmas'] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--xmas-evergreen-mid), var(--xmas-crimson), var(--xmas-gold));
+}
+
+/* ---------- Selective Luxury Card Enhancements ---------- */
+html[data-theme='christmas'] .card {
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow:
+    0 6px 26px -10px rgba(10, 37, 29, 0.16),
+    0 0 0 1px rgba(212, 175, 55, 0.08);
+}
+
+html[data-theme='christmas'] .card:hover {
+  border-color: rgba(212, 175, 55, 0.52);
+  box-shadow:
+    0 28px 64px -22px rgba(159, 27, 50, 0.28),
+    0 0 28px -8px rgba(212, 175, 55, 0.32);
+}
+
+/* ---------- Subtle Champagne-Gold Sheen on Primary CTAs ---------- */
+html[data-theme='christmas'] .btn-primary {
+  box-shadow:
+    0 12px 34px -10px rgba(159, 27, 50, 0.45),
+    0 0 0 1px rgba(244, 226, 173, 0.35);
+}
+
+html[data-theme='christmas'] .btn-primary::after,
+html[data-theme='christmas'] .btn-white::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,
+      transparent 20%,
+      rgba(244, 226, 173, 0.35) 50%,
+      transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+html[data-theme='christmas'] .btn-primary:hover::after,
+html[data-theme='christmas'] .btn-white:hover::after {
+  transform: translateX(120%);
+}
+
+html[data-theme='christmas'] .btn-white {
+  box-shadow:
+    0 12px 32px -10px rgba(212, 175, 55, 0.42),
+    0 0 0 1px rgba(212, 175, 55, 0.35);
+}
+
+/* ---------- Festive Section Accents & Dividers ---------- */
+html[data-theme='christmas'] .eyebrow {
+  color: var(--xmas-crimson-bright);
+}
+
+html[data-theme='christmas'] .eyebrow::before {
+  background: linear-gradient(90deg, var(--xmas-gold), var(--xmas-crimson-bright));
+}
+
+html[data-theme='christmas'] .bg-brand-purpleDeep .eyebrow {
+  color: var(--xmas-gold-light);
+}
+
+html[data-theme='christmas'] .bg-brand-purpleDeep .eyebrow::before {
+  background: linear-gradient(90deg, var(--xmas-gold-light), var(--xmas-gold));
+}
+
+/* ---------- Header Festive Active Highlights ---------- */
+html[data-theme='christmas'] header {
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+}
+
+html[data-theme='christmas'] header nav a.text-brand-pink {
+  color: var(--xmas-crimson);
+}
+
+html[data-theme='christmas'] header nav a .bg-brand-gradient {
+  background-image: linear-gradient(90deg, var(--xmas-evergreen-mid), var(--xmas-gold), var(--xmas-crimson));
+}
+
+/* ---------- Luxury Text Gradient Variant ---------- */
+.xmas-gold-text {
+  background-image: linear-gradient(110deg, #fffdf5 0%, #f4e2ad 45%, #d4af37 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- GPU-Friendly Keyframes ---------- */
+@keyframes xmasTwinkle {
+
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes xmasStarPulse {
+
+  0%,
+  100% {
+    opacity: 0.85;
+    transform: scale(0.96);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes xmasSway {
+
+  0%,
+  100% {
+    transform: rotate(-3.2deg);
+  }
+
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes xmasFloatMote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.7);
+  }
+
+  25% {
+    opacity: 0.85;
+  }
+
+  80% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -46px, 0) scale(1.1);
+  }
+}
+
+@keyframes xmasSparklePop {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, -50%, 0) scale(0.35) rotate(0deg);
+  }
+
+  25% {
+    opacity: 0.95;
+    transform: translate3d(-50%, -50%, 0) scale(1) rotate(35deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, -22px)), 0) scale(0.2) rotate(110deg);
+  }
+}
+
+@keyframes xmasRouteVeil {
+  0% {
+    opacity: 0.48;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes xmasGiftBounce {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+@keyframes xmasSantaFlight {
+  0% {
+    transform: translate3d(-560px, 22px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+
+  7% {
+    opacity: 0.96;
+  }
+
+  50% {
+    transform: translate3d(42vw, -4px, 0) rotate(-1deg);
+    opacity: 1;
+  }
+
+  84% {
+    opacity: 0.94;
+  }
+
+  93% {
+    transform: translate3d(calc(100vw + 80px), -20px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+
+  100% {
+    transform: translate3d(calc(100vw + 80px), -20px, 0) rotate(-2deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmasSantaBob {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+.xmas-santa-flight {
+  animation: xmasSantaFlight 28s linear 0.5s infinite both;
+  will-change: transform, opacity;
+}
+
+.xmas-santa-bob {
+  animation: xmasSantaBob 3.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+.xmas-santa-paused,
+.xmas-santa-paused .xmas-santa-bob {
+  animation-play-state: paused !important;
+}
+
+.xmas-twinkle {
+  animation: xmasTwinkle var(--twinkle-dur, 4.2s) ease-in-out var(--twinkle-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+.xmas-star-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: xmasStarPulse 3.6s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+.xmas-sway {
+  transform-origin: top center;
+  animation: xmasSway var(--sway-dur, 6.2s) ease-in-out var(--sway-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.xmas-sway:hover {
+  animation-duration: 2.8s;
+}
+
+.xmas-mote {
+  animation: xmasFloatMote var(--mote-dur, 7s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: opacity, transform;
+}
+
+.xmas-sparkle-particle {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  animation: xmasSparklePop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.xmas-route-veil {
+  animation: xmasRouteVeil 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: opacity;
+}
+
+.xmas-gift-float {
+  animation: xmasGiftBounce 4.4s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* ---------- Pause all CSS festive animations when tab inactive or reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+
+  .xmas-twinkle,
+  .xmas-star-pulse,
+  .xmas-sway,
+  .xmas-mote,
+  .xmas-gift-float,
+  .xmas-santa-flight,
+  .xmas-santa-bob,
+  .xmas-route-veil,
+  .xmas-sparkle-particle {
+    animation: none !important;
+  }
+}

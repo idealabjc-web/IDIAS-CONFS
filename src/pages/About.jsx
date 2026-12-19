@@ -11,7 +11,12 @@ import Stats from '../components/Stats.jsx'
 
 export default function About() {
   const events = content.events || []
-  const cities = new Set(events.map((e) => (e.location || '').split(',')[0].trim()).filter(Boolean))
+  const cities = new Set(
+    events
+      .filter((e) => !e.isSpecial)
+      .map((e) => (e.location || '').split(',')[0].trim())
+      .filter(Boolean),
+  )
 
   return (
     <>

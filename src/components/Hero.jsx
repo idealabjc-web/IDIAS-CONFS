@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import content from '../data/content.json'
 import { useScrollY, prefersReducedMotion } from '../hooks/useMotion.js'
 import { byDate, isPast } from '../lib/events.js'
+import { HeroChristmasBackdrop, HeroChristmasGreeting } from '../christmas/index.js'
 
 const ASSOCIATED_PARTNERS = [
   { name: 'Peercite Publishers — Open Access', logo: '/img/partners/peercite-publishers.png' },
@@ -68,6 +69,7 @@ export default function Hero() {
         className="orb -right-32 bottom-[-20%] h-[28rem] w-[28rem] animate-floaty bg-brand-pink/25"
         style={{ animationDelay: '2.5s' }}
       />
+      <HeroChristmasBackdrop />
 
       {/* Copy + Associated Partners */}
       <div
@@ -76,13 +78,16 @@ export default function Hero() {
       >
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
           <div className="lg:col-span-7 xl:col-span-7">
-            <span className="reveal is-in mb-5 inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-white backdrop-blur-md">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-pulseRing rounded-full bg-brand-pink" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-pink" />
+            <div className="mb-5 flex flex-wrap items-center gap-3">
+              <span className="reveal is-in inline-flex items-center gap-3 rounded-full border border-white/20 bg-white/[0.08] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.24em] text-white backdrop-blur-md">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-pulseRing rounded-full bg-brand-pink" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-pink" />
+                </span>
+                {content.events?.length || 0} Global Conferences
               </span>
-              {content.events?.length || 0} Global Conferences
-            </span>
+              <HeroChristmasGreeting />
+            </div>
 
             <h1 className="font-display text-[clamp(2.25rem,1.2rem+3.3vw,4.1rem)] font-black leading-[1.05] tracking-[-0.03em] text-white">
               Where visionary women

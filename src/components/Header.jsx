@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import content from '../data/content.json'
 import { useScrollY } from '../hooks/useMotion.js'
+import { HeaderLogoAccent, HeaderChristmasLights } from '../christmas/index.js'
 
 const NAV = [
   { label: 'Home', to: '/' },
@@ -53,6 +54,7 @@ export default function Header() {
             height="56"
             className={`w-auto transition-all duration-500 ${scrolled ? 'h-10 sm:h-11' : 'h-12 sm:h-14'}`}
           />
+          <HeaderLogoAccent />
         </Link>
 
         <nav className="hidden items-center xl:flex">
@@ -120,6 +122,7 @@ export default function Header() {
         className="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-brand-gradient transition-transform duration-150"
         style={{ transform: `scaleX(${progress / 100})` }}
       />
+      <HeaderChristmasLights />
 
       {/* Mobile drawer */}
       {open && (
